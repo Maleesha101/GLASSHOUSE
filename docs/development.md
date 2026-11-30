@@ -83,4 +83,9 @@ docker compose down -v
 
 ## Network boundary
 
-Only Nginx is published, and it binds to `127.0.0.1`. PostgreSQL, the API, and the web container are reachable only on the private Docker network. The Docker network is marked internal. Do not change the port binding to `0.0.0.0` or deploy this vulnerable training project publicly without a separate security review.
+Docker Compose uses two networks:
+
+- `glasshouse_internal` is marked `internal: true` and contains PostgreSQL, the API, the web container, and Nginx. Application and database services are not published to host ports.
+- `glasshouse_edge` is a regular bridge network attached only to Nginx. It allows Docker to publish the reverse-proxy port on the host.
+
+Only Nginx is published, and it binds to `127.0.0.1` (port `8080` by default). PostgreSQL, the API, and the web container remain reachable only through the internal Docker network. Do not change the port binding to `0.0.0.0` or deploy this vulnerable training project publicly without a separate security review.

@@ -44,9 +44,12 @@ These names are documentation targets until M2 configures local host routing. Do
 
 ## Network and process isolation
 
-- Publish only the local reverse-proxy port during development.
-- Keep PostgreSQL and internal service ports unpublished.
-- Use a dedicated Docker network.
+Docker Compose uses two networks to preserve private service connectivity while allowing the reverse proxy to publish a host port:
+
+- `glasshouse_internal` is an internal bridge network. PostgreSQL, the API, the web container, and Nginx attach to it.
+- `glasshouse_edge` is a regular bridge network attached only to Nginx. Nginx is the only service with a published host port, bound to `127.0.0.1`.
+- PostgreSQL, API, and web ports remain unpublished. Those services do not attach to the edge network.
+- Do not change the Nginx host binding to `0.0.0.0` or deploy this vulnerable training project publicly without a separate security review.
 - Run application containers as non-root where practical.
 - Do not mount the Docker socket or host home directory into the analyst browser.
 - Apply browser navigation allowlists and outbound network restrictions.

@@ -75,6 +75,7 @@ services:
       retries: 5
     networks:
       - glasshouse_internal
+      - glasshouse_edge
     restart: unless-stopped
 
 volumes:
@@ -84,3 +85,6 @@ networks:
   glasshouse_internal:
     driver: bridge
     internal: true
+
+  glasshouse_edge:
+    driver: bridge
